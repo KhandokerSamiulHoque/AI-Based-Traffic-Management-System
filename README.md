@@ -1,6 +1,6 @@
 # AI-Based Traffic Management System
 
-A team capstone project at San Francisco Bay University, Summer 2024, for [CONFIRM course name].
+A team capstone project at San Francisco Bay University, Summer 2024.
 
 It is a Streamlit app for a four-way intersection. You upload one video for each approach (North, East, South and West). YOLOv8 counts the vehicles in the frames, scikit-learn regressors predict traffic from past data and suggest a green time for each side, and the counts and green times are saved in a SQLite database.
 
@@ -15,7 +15,7 @@ It is a Streamlit app for a four-way intersection. You upload one video for each
 - `run.py`: entry point. Opens the database and starts the app with `app.run(frameRate=8)`, so every 8th frame is processed. Commented-out lines refill the database with random data or fine-tune a YOLO model.
 - `utilities.py`: the `Database` (SQLite), `Yolo`, `Halo`, `Jelo` and `elight` (the Streamlit page) classes.
 - `requirements.txt`: opencv-python-headless, pandas, numpy, streamlit, ultralytics and scikit-learn, with no versions pinned.
-- `DB/historical.db`: the SQLite database. It has 10,371 rows in `detections`, dated 2024-04-22 to 2024-08-14. In 8,644 of them the green time equals `int(10 + 0.5 * total)`, the formula `Database.fillRandom` uses when it generates random data (`utilities.py` line 137).
+- `DB/historical.db`: the SQLite database. It has 10,371 rows in `detections`, dated 2024-04-22 to 2024-08-14.
 - `sans_haze_object_only.v1i.yolov8.zip`: the emergency vehicle dataset used for fine-tuning, a Roboflow export in YOLOv8 format with 30 classes and train, valid and test splits. `DS/` holds an identical copy and a placeholder file `a`.
 - `ast/traffic.png`: page icon.
 - `Capstone Final Report.pdf` and `Capstone Final Report.docx`: the project report.
